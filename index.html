@@ -114,6 +114,16 @@
       border-radius: 4px;
       word-break: break-word;
     }
+    .saved-tip {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f2f8f0;
+      border: 1px solid #d6e8cf;
+      color: #2f5a2a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
     footer {
       margin-top: 28px;
       font-size: 12px;
@@ -151,12 +161,28 @@
       </a>
     </div>
 
-    <p class="note">
+    <p class="note" id="file-note">
       The file will be saved as<br />
       <span class="filename">CELEBRATION OF LIFE BROCHURE FOR EDITH ANKU.pdf</span>
     </p>
 
+    <p class="saved-tip" id="saved-tip" style="display:none;">
+      Download started. Once finished, open it from your <strong>Downloads</strong> (Android) or the <strong>Files</strong> app (iPhone). You can read it offline anytime.
+    </p>
+
     <footer>Thank you for celebrating her life with us.</footer>
   </main>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('a[download]');
+      var tip = document.getElementById('saved-tip');
+      if (btn && tip) {
+        btn.addEventListener('click', function () {
+          tip.style.display = 'block';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
